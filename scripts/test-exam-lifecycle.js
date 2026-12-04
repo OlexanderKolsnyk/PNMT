@@ -120,7 +120,7 @@ async function run(){
   await breakContext.route('**/*',r=>r.request().url().startsWith(url)?serveFixture(r):r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
   const breakPage=await breakContext.newPage();
   await breakPage.clock.setFixedTime(new Date('2026-12-05T14:19:59+02:00'));
-  await breakPage.addInitScript(()=>localStorage.setItem('pnmt:/:2026-12-05:pnmt-2026-10-30:probne_nmt_session_v37',JSON.stringify({eventId:'2026-12-05',user:{name:'Технічна перевірка',login:'local-fixture',token:'local-fixture',testAccess:false},stage:2,subject:'math',stage2StartsAt:Date.parse('2026-12-05T12:20:00+02:00'),stage2RulesAccepted:false})));
+  await breakPage.addInitScript(()=>localStorage.setItem('pnmt:/:2026-12-05:pnmt-2026-12-05:probne_nmt_session_v37',JSON.stringify({eventId:'2026-12-05',user:{name:'Технічна перевірка',login:'local-fixture',token:'local-fixture',testAccess:false},stage:2,subject:'math',stage2StartsAt:Date.parse('2026-12-05T12:20:00+02:00'),stage2RulesAccepted:false})));
   await breakPage.goto(url);await breakPage.locator('#breakModal.show').waitFor();
   await breakPage.clock.setFixedTime(new Date('2026-12-05T14:20:00+02:00'));
   await breakPage.locator('#ended.active').waitFor();

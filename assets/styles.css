@@ -477,3 +477,7 @@ button,input,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:
 @media(max-width:720px){.imported-question .quote{padding:15px 16px;font-size:19px}.history-cartoon-options .answers.image-options{grid-template-columns:1fr}.history-cartoon-options .answers.image-options .answer{min-height:0}.history-cartoon-options .answer .option-body img{height:auto;max-height:72vh}}
 
 [data-test-control][hidden]{display:none!important}.exam-start{margin-top:16px}.exam-start p{color:var(--muted);line-height:1.55}
+
+/* December archive: preserve the natural size of inline mathematical SVGs. */
+.prompt-copy svg[aria-hidden="true"],.option-body svg[aria-hidden="true"],.row-copy svg[aria-hidden="true"]{display:inline-block;max-width:100%;vertical-align:middle}
+.prompt-copy img,.shared-passage img{max-width:100%;height:auto}

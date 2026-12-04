@@ -1,5 +1,5 @@
 // Answer keys are installed privately in Script Properties, never in this repository.
-const PNMT_EXAM_VERSION = "pnmt-2026-10-30";
+const PNMT_EXAM_VERSION = "pnmt-2026-12-05";
 const PNMT_SUBJECTS = {ukrainian:"Українська мова",math:"Математика",history:"Історія України",english:"Англійська мова"};
 const PNMT_ANSWER_HEADERS = ["Timestamp","AttemptID","RegistrationID","Subject","QuestionNumber","Answer","Points","MaxPoints","AnswerSavedAt","ServerReceivedAt"];
 
@@ -102,7 +102,7 @@ function pnmtSaveResult_(payload) {
   if (payload.exam_version !== PNMT_EXAM_VERSION) throw new Error("Варіант тесту змінився. Оновіть сторінку.");
   if (!/^[A-Za-z0-9_-]{8,100}$/.test(String(payload.client_submission_id || ""))) throw new Error("Некоректний ідентифікатор спроби.");
   if (!payload.answers || typeof payload.answers !== "object" || Array.isArray(payload.answers)) throw new Error("Некоректні відповіді.");
-  if (!user.testAccess && Date.now() < Date.parse("2026-10-31T10:00:00+02:00")) throw new Error("Тестування ще не почалося.");
+  if (!user.testAccess && Date.now() < Date.parse("2026-12-05T10:00:00+02:00")) throw new Error("Тестування ще не почалося.");
     const spreadsheet = getSpreadsheet_(),registrations = spreadsheet.getSheetByName("Registrations");
     const participantRow = findRowByValue_(registrations,"RegistrationID",user.registration_id);
     if (!participantRow) throw new Error("Реєстрацію не знайдено.");

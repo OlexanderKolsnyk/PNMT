@@ -1,8 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),crypto=require('crypto'),path=require('path');
 const root=path.resolve(__dirname,'..');
 // Synthetic grading fixture; contains no real exam keys.
-const bank=vm.runInNewContext(fs.readFileSync(path.join(root,'assets/exam-data.js'),'utf8')+';IMPORTED_EXAMS');
-const keys={version:'pnmt-2026-10-30',subjects:Object.fromEntries(Object.entries(bank).map(([s,qs])=>[s,qs.map(q=>({number:q.number,type:q.type,...(q.rows?{rows:q.rows.length}:{}),correct:q.type==='number'?'0.25':q.type==='single'?q.options[0].id:q.options.slice(0,q.type==='match'?q.rows.length:q.type==='multi'?3:4).map(o=>o.id)}))]))};
+const bank=vm.runInNewContext(fs.readFileSync(path.join(root,'assets/exams/2026-12-05/questions.js'),'utf8')+';IMPORTED_EXAMS');
+const keys={version:'pnmt-2026-12-05',subjects:Object.fromEntries(Object.entries(bank).map(([s,qs])=>[s,qs.map(q=>({number:q.number,type:q.type,...(q.rows?{rows:q.rows.length}:{}),correct:q.type==='number'?'0.25':q.type==='single'?q.options[0].id:q.options.slice(0,q.type==='match'?q.rows.length:q.type==='multi'?3:4).map(o=>o.id)}))]))};
 const props=Object.fromEntries(Object.entries(keys.subjects).map(([s,k])=>['PNMT_KEYS_'+keys.version+'_'+s,JSON.stringify(k)]));
 props.PNMT_PARTICIPANT_SESSION_KEY='synthetic-local-test-key';
 const resultCache={};

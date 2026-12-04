@@ -12,7 +12,7 @@ const CONFIG={
 
 // GitHub Pages repositories share an origin, so scope browser state to this site.
 // Keep the old unscoped keys untouched for the test site and recovery.
-const EXAM_CONTENT_VERSION="pnmt-2026-10-30";
+const EXAM_CONTENT_VERSION="pnmt-2026-12-05";
 const EXAM_EVENT_ID="2026-12-05";
 const SITE_STORAGE_PREFIX="pnmt:"+new URL(".",location.href).pathname+":";
 const STORAGE_PREFIX=SITE_STORAGE_PREFIX+EXAM_EVENT_ID+":"+EXAM_CONTENT_VERSION+":";
@@ -38,6 +38,10 @@ const LABELS={
   english:"Англійська мова"
 };
 
+if(typeof IMPORTED_EXAM_VERSION==="undefined"||IMPORTED_EXAM_VERSION!==EXAM_CONTENT_VERSION){
+  document.body.innerHTML='<main style="max-width:640px;margin:12vh auto;padding:24px;font-family:system-ui"><h1>Оновіть сторінку тестування</h1><p>Завантажено застарілий набір завдань. Оновіть сторінку, щоб відкрити варіант на 5 грудня.</p><button onclick="location.reload()">Оновити сторінку</button></main>';
+  throw new Error("Exam content version mismatch");
+}
 const QUESTION_BANK=IMPORTED_EXAMS;
 
 const LOCAL_TIME_PREVIEW=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?new URLSearchParams(location.search).get("previewTime"):null;
@@ -502,7 +506,7 @@ function typeName(t){return {single:"Вибір однієї відповіді"
 function optionBody(option){return option.html||option.text||option.id}
 function answerControls(q,saved){
   if(q.type==="single"){
-    const imageMode=q.options.some(o=>o.html&&(o.html.includes("<img")||o.html.includes("<svg")));
+    const imageMode=q.optionLayout!=="inline"&&q.options.some(o=>o.html&&(o.html.includes("<img")||o.html.includes("<svg")));
     return `<div class="answers ${imageMode?"image-options":""}">${q.options.map(o=>`<label class="answer"><input type="radio" name="ans" value="${esc(o.id)}" ${saved===o.id?"checked":""}><span class="option-id">${esc(o.id)}</span><span class="option-body">${optionBody(o)}</span></label>`).join("")}</div>`;
   }
   if(q.type==="number")return `<div class="field numeric"><label>Ваша відповідь</label><input id="numericAnswer" value="${esc(saved??"")}" inputmode="decimal" placeholder="Введіть число"></div>`;
@@ -532,10 +536,8 @@ function renderQuestion(){
   if(!(app.stage===1||app.stage===3))return;updateSubjects();const q=QUESTION_BANK[app.subject]?.[app.questionIndex];if(!q)return;
   const key=keyFor(app.subject,app.questionIndex);app.visited[key]=true;localStorage.setItem(STORAGE.visited,JSON.stringify(app.visited));
   questionTitle.textContent=`${LABELS[app.subject]} · завдання ${q.number}`;typePill.textContent=typeName(q.type);
-  questionContent.classList.toggle("ukrainian-letter-highlights",app.subject==="ukrainian"&&[2,5].includes(q.number));
+  questionContent.classList.remove("ukrainian-letter-highlights","history-cartoon-options","ukrainian-wide-match");
   questionContent.classList.toggle("ukrainian-linear-options",app.subject==="ukrainian"&&q.number<=25);
-  questionContent.classList.toggle("ukrainian-wide-match",app.subject==="ukrainian"&&(q.number===28||q.number===29));
-  questionContent.classList.toggle("history-cartoon-options",app.subject==="history"&&q.number===27);
   const saved=app.answers[key];questionContent.innerHTML=`<article class="question-card imported-question"><div class="source-toolbar"><b>${esc(q.source)}</b><span></span></div>${q.promptHtml}</article>${answerControls(q,saved)}`;
   savedMessage.classList.remove("show");
   if(q.type==="match")enforceUniqueMatch();
