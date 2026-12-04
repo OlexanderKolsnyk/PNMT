@@ -12,7 +12,7 @@ assert(app.includes('const EXAM_CONTENT_VERSION="'+version+'"'));
 assert(app.includes('IMPORTED_EXAM_VERSION!==EXAM_CONTENT_VERSION'));
 assert(fs.readFileSync(path.join(root,'apps-script/ExamResults.gs'),'utf8').includes('const PNMT_EXAM_VERSION = "'+version+'"'));
 let pictures=new Set();
-for(const [subject,count] of Object.entries({ukrainian:30,math:22,history:30,english:32})){
+for(const [subject,count] of Object.entries({ukrainian:30,math:22,history:30,english:32,biology:29})){
  const questions=bank[subject];assert.equal(questions.length,count);
  questions.forEach((q,i)=>{
   assert.equal(q.number,i+1);assert(q.promptHtml.length>10);
@@ -25,6 +25,6 @@ for(const [subject,count] of Object.entries({ukrainian:30,math:22,history:30,eng
   if(q.type==='match')assert([3,4].includes(q.rows.length));
  });
 }
-assert.equal(pictures.size,37);
+assert.equal(pictures.size,53);
 assert(!/"(?:correct|answerKey|answers|explain|why)"\s*:/.test(source),'Answer keys or explanations leaked into client bundle');
-console.log('PASS: December version is consistent, 114 questions, 37 image files, no public keys or source-page scripts, old bundle removed');
+console.log('PASS: December version is consistent, 143 questions, 53 image files, no public keys or source-page scripts, old bundle removed');

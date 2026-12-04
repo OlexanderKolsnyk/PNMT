@@ -49,6 +49,7 @@ function doPost(e) {
     if (action === "publicConfig") return json_({ok:true,config:publicConfig_()});
     if (action === "register") return json_(register_(payload));
     if (action === "login") return json_(participantLogin_(payload));
+    if (["getFourthSubject","setFourthSubject","lockFourthSubject","resetTestSubject"].includes(action)) return json_(pnmtChoice_(payload));
     if (action === "saveResult") return json_(pnmtSaveResult_(payload));
     if (action === "logEvent") return json_(logEvent_(payload));
     if (action === "adminLogin") return json_(adminLogin_(payload));
@@ -190,6 +191,7 @@ function participantLogin_(payload) {
       registration_id:String(record.RegistrationID || ""),
       name:String(record.Name || ""),
       login:String(record.Login || login),
+      ...pnmtReadChoice_({registration_id:String(record.RegistrationID)}),
       testAccess:String(record.Status || "") === "Тестовий"
     }
   };

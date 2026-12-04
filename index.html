@@ -6,7 +6,7 @@
 <title>Пробний мультитест — Kolisnyk Academy</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
 <meta name="description" content="Пробний НМТ у форматі, наближеному до реального тестувальника: реєстрація, персональний доступ, 2 етапи, 20-хвилинна перерва та 4 предмети.">
-<link rel="stylesheet" href="assets/styles.css?v=20261205">
+<link rel="stylesheet" href="assets/styles.css?elective=1&v=20261205">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
 <div class="count"><strong id="minutes">00</strong><span>хвилин</span></div>
 <div class="count"><strong id="seconds">00</strong><span>секунд</span></div>
 </div></div>
-<div class="schedule"><div><strong>10:00–12:00</strong><span>Перша сесія: українська мова + математика</span></div><div><strong>12:00–12:20</strong><span>Перерва. Якщо завершиш раніше — відпочиваєш до 12:20</span></div><div><strong>12:20–14:20</strong><span>Друга сесія: історія України + англійська</span></div></div>
+<div class="schedule"><div><strong>10:00–12:00</strong><span>Перша сесія: українська мова + математика</span></div><div><strong>12:00–12:20</strong><span>Перерва. Якщо завершиш раніше — відпочиваєш до 12:20</span></div><div><strong>12:20–14:20</strong><span>Друга сесія: історія України + англійська або біологія</span></div></div>
 <div class="actions"><button id="homeRegisterBtn" class="btn primary" data-nav="register">Зареєструватися</button><a class="btn telegram-bot-btn" href="https://t.me/Kolisnyk_academy_bot" target="_blank" rel="noopener">Перейти в Telegram-бот</a><button id="homeLoginBtn" class="btn ghost" data-nav="login">Увійти до кабінету</button><button class="btn ghost" data-nav="tutors" data-prep-target="academyPrep">Підготовка в Kolisnyk Academy</button></div>
 </div>
 
@@ -59,7 +59,7 @@
 <div class="eyebrow">FAQ</div><h2>Короткі відповіді</h2>
 <div class="faq">
 <details><summary>Коли буде пробний мультитест?</summary><p>5 грудня 2026 року. Перша сесія починається о 10:00, друга — о 12:20 за київським часом. Логін і пароль можна отримати в Telegram-боті після реєстрації.</p></details>
-<details><summary>Які предмети будуть?</summary><p>Українська мова, математика, історія України та англійська мова. Усі чотири предмети проводить Kolisnyk Academy.</p></details>
+<details><summary>Які предмети будуть?</summary><p>Три обов’язкові предмети: українська мова, математика й історія України. Четвертий предмет — англійська мова або біологія; оберіть його перед початком тесту.</p></details>
 <details><summary>Скільки триватиме тест?</summary><p>Перша сесія триває з 10:00 до 12:00. О 12:00 вона завершується автоматично, після чого триває перерва до 12:20. Якщо завершиш раніше, матимеш довшу перерву. Друга сесія проходить з 12:20 до 14:20.</p></details>
 <details><summary>Що буде, якщо не завершити першу сесію до 12:00?</summary><p>О 12:00 перша сесія завершується автоматично. Якщо учасник не завершив її самостійно вчасно, за цю сесію відображатиметься 0. Дані виконання зберігаються для організатора.</p></details>
 <details><summary>Можна проходити з телефона?</summary><p>Так. Сайт адаптований для смартфона. Але для самого тесту, якщо є можливість, зручніше використовувати ноутбук або комп'ютер.</p></details>
@@ -152,10 +152,34 @@
 </div>
 </section>
 
+<section id="subjectChoice" class="section subject-choice"> <div class="layout">
+  <section class="main-card" aria-labelledby="pageTitle">
+   <div id="choiceView">
+    <div class="eyebrow">Ваш набір предметів</div><h1 id="pageTitle">Оберіть четвертий предмет</h1><p class="lead">Українська мова, математика та історія України — обов’язкові. Четвертий предмет оберіть самостійно.</p>
+    <div class="mandatory"><div class="section-title">Три обов’язкові предмети<span>Додані до вашого тесту</span></div><div class="fixed-grid">
+     <div class="fixed"><span class="mini">Ї</span><div><strong>Українська мова</strong><small>Обов’язковий</small></div></div>
+     <div class="fixed"><span class="mini">π</span><div><strong>Математика</strong><small>Обов’язковий</small></div></div>
+     <div class="fixed"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m3 8 9-5 9 5H3ZM4 20h16M6 10v7m6-7v7m6-7v7M3 18h18"/></svg></span><div><strong>Історія України</strong><small>Обов’язковий</small></div></div>
+    </div></div>
+    <form id="subjectForm">
+     <fieldset><legend>Четвертий предмет<span class="required">Обов’язковий вибір</span></legend><div class="choices">
+      <label class="choice"><input type="radio" name="fourthSubject" value="english" required aria-label="Англійська мова"><div class="choice-card"><div class="choice-top"><span class="subject-icon">En</span><span class="radio-ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span></div><strong>Англійська мова</strong><small>Друга сесія<br>Разом з історією України</small></div></label>
+      <label class="choice"><input type="radio" name="fourthSubject" value="biology" required aria-label="Біологія"><div class="choice-card"><div class="choice-top"><span class="subject-icon bio"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M7 21C1 10 12 5 23 4c1 12-4 23-15 17Z"/><path d="M5 25 20 9M9 20l-1-6m5 2 6 1m-3-5V8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="radio-ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span></div><strong>Біологія</strong><small>Друга сесія<br>Разом з історією України</small></div></label>
+     </div></fieldset>
+     <p class="hint"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9v5m0-8v1"/></svg>До початку тестування вибір можна змінити. Після початку — ні.</p>
+     <div class="actions"><p id="choiceStatus" class="action-status" role="status" aria-live="polite">Щоб продовжити, оберіть один із двох предметів.</p><button class="primary" id="continueSubjectBtn" type="submit" disabled>Продовжити до правил<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button></div>
+    </form>
+   </div>
+</section>  <aside><section class="summary" aria-labelledby="summaryTitle"><div class="summary-head"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="12" height="14" rx="2"/><path d="M7 4V2h6v2M7 9h6m-6 4h6"/></svg><h2 id="summaryTitle">Ваш мультитест</h2></div><p class="summary-date">5 грудня 2026 · 4 предмети</p>
+   <ol class="subject-list"><li><span class="number">1</span>Українська мова<span class="tick">✓</span></li><li><span class="number">2</span>Математика<span class="tick">✓</span></li><li><span class="number">3</span>Історія України<span class="tick">✓</span></li><li class="fourth" id="fourthRow"><span class="number">4</span><span id="summaryFourth">Ще не обрано</span><span class="tick" id="fourthTick" hidden>✓</span></li></ol>
+   <div class="session-box"><div class="session"><i class="session-dot"></i><div><strong>10:00–12:00 · Перша сесія</strong><span>Українська мова + математика</span></div></div><div class="session"><i class="session-dot"></i><div><strong>12:20–14:20 · Друга сесія</strong><span>Історія України + <span id="summaryStage2" style="display:inline">обраний предмет</span></span></div></div></div><div class="summary-note">Формат однаковий для всіх: два етапи по 120 хвилин і 20 хвилин перерви.</div>
+  </section><p class="footnote"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ваші логін і пароль залишаються тими самими</p></aside>
+ </div>
+</section>
 <section id="lobby" class="section">
   <div class="panel">
     <div class="eyebrow">Перед початком</div>
-    <h2>Перевірте дані та правила</h2>
+    <h2>Перевірте дані та правила</h2><p>Четвертий предмет: <b data-fourth-label>Не обрано</b>. <button type="button" class="btn ghost" id="changeSubjectBtn">Змінити предмет</button></p>
     <div class="lobby-grid">
       <div class="identity">
         <small>Учасник / учасниця</small>
@@ -169,7 +193,7 @@
           <div class="rule"><i>1</i><span>На перший етап відведено 120 хвилин: українська мова + математика.</span></div>
           <div class="rule"><i>2</i><span>Кожну відповідь потрібно окремо зберегти кнопкою «Зберегти відповідь».</span></div>
           <div class="rule"><i>3</i><span>Після першого етапу — 20 хвилин перерви.</span></div>
-          <div class="rule"><i>4</i><span>Другий етап — 120 хвилин: історія України + англійська мова.</span></div>
+          <div class="rule"><i>4</i><span>Другий етап — 120 хвилин: історія України + <span data-fourth-label>обраний предмет</span>.</span></div>
         </div>
         <label class="checkline"><input id="rulesAgree" type="checkbox"><span>Я ознайомився / ознайомилася з правилами пробного тесту й розумію, що після завершення етапу повернутися до нього буде неможливо.</span></label>
         <div class="exam-start">
@@ -208,7 +232,7 @@
           <h3 style="margin-top:0">Розклад</h3>
           <div class="schedule-item"><span class="schedule-num">1</span><div><b>1 етап — 10:00–12:00</b><span>Українська мова + математика</span></div></div>
           <div class="schedule-item"><span class="schedule-num">2</span><div><b>Перерва — до 12:20</b><span>Повернутися до першого етапу неможливо.</span></div></div>
-          <div class="schedule-item"><span class="schedule-num">3</span><div><b>2 етап — 12:20–14:20</b><span>Історія України + англійська мова</span></div></div>
+          <div class="schedule-item"><span class="schedule-num">3</span><div><b>2 етап — 12:20–14:20</b><span>Історія України + <span data-fourth-label>обраний предмет</span></span></div></div>
           <div class="info-band" style="margin-top:15px;font-size:12px">У межах активного етапу можна перемикатися між двома предметами й самостійно розподіляти час.</div>
         </aside>
 
@@ -217,7 +241,7 @@
             <button class="subject-tab active" data-subject="ukrainian">Українська мова</button>
             <button class="subject-tab" data-subject="math">Математика</button>
             <button class="subject-tab" data-subject="history" disabled>Історія України</button>
-            <button class="subject-tab" data-subject="english" disabled>Англійська мова</button>
+            <button class="subject-tab" data-subject="english" disabled>Англійська мова</button><button class="subject-tab" data-subject="biology" disabled hidden>Біологія</button>
           </div>
 
           <div class="qhead">
@@ -259,7 +283,7 @@
         <h2>Інструкція</h2>
         <div class="instruction-intro">Перед початком переконайтеся, що пристрій підключений до живлення, інтернет працює стабільно, а браузер не перебуває в режимі приватного перегляду.</div>
         <div class="instruction-list">
-          <div class="instruction-item"><b>1. Два етапи.</b> Перший етап триває 120 хвилин і містить українську мову та математику. Після перерви відкривається другий етап — історія України та англійська мова, також на 120 хвилин.</div>
+          <div class="instruction-item"><b>1. Два етапи.</b> Перший етап триває 120 хвилин і містить українську мову та математику. Після перерви відкривається другий етап — історія України та обраний четвертий предмет, також на 120 хвилин.</div>
           <div class="instruction-item"><b>2. Перемикання між предметами.</b> У межах активного етапу можна вільно перемикатися між двома доступними предметами й самостійно розподіляти час.</div>
           <div class="instruction-item"><b>3. Навігація завданнями.</b> Використовуйте номери на панелі «Завдання». Кораловий номер означає збережену відповідь, сірий — переглянуте завдання без збереженої відповіді.</div>
           <div class="instruction-item"><b>4. Збереження відповіді.</b> Самого вибору варіанта недостатньо. Для кожного завдання обов'язково натисніть «Зберегти відповідь». Лише після цього відповідь зараховується.</div>
@@ -403,8 +427,8 @@
 
 <div id="warningToast" class="warning-toast" role="status" aria-live="assertive"></div>
 <button class="prep-float" type="button" data-nav="tutors" aria-label="Перейти до підготовки до НМТ з Kolisnyk Academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 12 3l8 2.5-8 2.6-8-2.6Zm3 2v5.2c0 1.7 2.2 3.3 5 3.3s5-1.6 5-3.3V7.5M20 6v6"/></svg><span>Підготовка до НМТ з нами</span></button>
-<script src="assets/exams/2026-12-05/questions.js?v=20261205"></script>
-<script src="assets/app.js?v=20261205"></script>
+<script src="assets/exams/2026-12-05/questions.js?elective=1&v=20261205"></script>
+<script src="assets/app.js?elective=1&v=20261205"></script>
 
 </body>
 </html>

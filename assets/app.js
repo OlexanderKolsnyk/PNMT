@@ -35,7 +35,8 @@ const LABELS={
   ukrainian:"Українська мова",
   math:"Математика",
   history:"Історія України",
-  english:"Англійська мова"
+  english:"Англійська мова",
+  biology:"Біологія"
 };
 
 if(typeof IMPORTED_EXAM_VERSION==="undefined"||IMPORTED_EXAM_VERSION!==EXAM_CONTENT_VERSION){
@@ -153,7 +154,7 @@ function pendingResults(){const items=safeParse(localStorage.getItem(STORAGE.pen
 function savePendingResults(items){if(items.length)localStorage.setItem(STORAGE.pendingResults,JSON.stringify(items));else localStorage.removeItem(STORAGE.pendingResults)}
 function createSubmissionId(){return crypto.randomUUID?crypto.randomUUID():"sub-"+Date.now()+"-"+Math.random().toString(36).slice(2)}
 function currentSubmissionId(){let id=localStorage.getItem(STORAGE.submissionId);if(!id){id=createSubmissionId();localStorage.setItem(STORAGE.submissionId,id)}return id}
-function buildResultPayload(){return {action:"saveResult",exam_version:EXAM_CONTENT_VERSION,exam_event_id:EXAM_EVENT_ID,client_submission_id:currentSubmissionId(),login:app.user?.login||"",token:app.user?.token||"",answers:app.answers,answer_saved_at:app.answerTimes,attempt_started_at:app.attemptStartedAt?new Date(app.attemptStartedAt).toISOString():"",submitted_at:new Date().toISOString()}}
+function buildResultPayload(){return {action:"saveResult",fourth_subject:app.user?.fourthSubject,exam_version:EXAM_CONTENT_VERSION,exam_event_id:EXAM_EVENT_ID,client_submission_id:currentSubmissionId(),login:app.user?.login||"",token:app.user?.token||"",answers:app.answers,answer_saved_at:app.answerTimes,attempt_started_at:app.attemptStartedAt?new Date(app.attemptStartedAt).toISOString():"",submitted_at:new Date().toISOString()}}
 function queueResult(payload){const items=pendingResults().filter(item=>item.client_submission_id!==payload.client_submission_id);items.push(payload);savePendingResults(items)}
 function renderResultResponse(response){
   const results=response?.results||{};
@@ -219,7 +220,7 @@ function saveExamSession(){
 function armExamGuard(){if(activeExamStage()&&!history.state?.examGuard)history.pushState({examGuard:true},"",location.href)}
 function showView(id){
   if(publicEndReached()&&!['ended','tutors','login','register'].includes(id))id='ended';
-  if(activeExamStage()&&id!=="exam"&&!publicEndReached())return;
+  if(activeExamStage()&&id!=="exam"&&id!=="subjectChoice"&&!publicEndReached())return;
   app.view=id;
   if(id==='ended'||id==='tutors')document.getElementById('resultModal')?.classList.remove('show');
   document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));
@@ -299,9 +300,9 @@ function updateScheduledExperience(now=siteNow()){
   }else if(now<EXAM_SCHEDULE.firstEnd){
     setText('homeEyebrow','Перший етап триває');setText('homeTitle','Українська мова та математика');setText('homeLead','Перший етап уже розпочався. Увійди до кабінету, щоб продовжити тестування.');setText('homePhaseLabel','До завершення першого етапу');setText('homePhaseValue','О 12:00 етап завершиться автоматично');paintCountdown(EXAM_SCHEDULE.firstEnd);setQuick([['Увійти до кабінету','Час першого етапу вже спливає.'],['Виконати два предмети','Українська мова та математика.'],['Завершити до 12:00','Після цього відповіді першого етапу змінити не можна.']]);
   }else if(now<EXAM_SCHEDULE.secondStart){
-    setText('homeEyebrow','Перерва');setText('homeTitle','Перерва до 12:20');setText('homeLead','Перший етап завершено. Відпочинь перед історією України та англійською мовою.');setText('homePhaseLabel','Другий етап почнеться через');setText('homePhaseValue','Повернутися до першого етапу вже неможливо');paintCountdown(EXAM_SCHEDULE.secondStart);setQuick([['Перший етап завершено','Відповіді збережено.'],['Відпочити до 12:20','Не закривай сторінку тестування.'],['Почати другу сесію','Вона відкриється автоматично.']]);
+    setText('homeEyebrow','Перерва');setText('homeTitle','Перерва до 12:20');setText('homeLead','Перший етап завершено. Відпочинь перед історією України та обраним четвертим предметом.');setText('homePhaseLabel','Другий етап почнеться через');setText('homePhaseValue','Повернутися до першого етапу вже неможливо');paintCountdown(EXAM_SCHEDULE.secondStart);setQuick([['Перший етап завершено','Відповіді збережено.'],['Відпочити до 12:20','Не закривай сторінку тестування.'],['Почати другу сесію','Вона відкриється автоматично.']]);
   }else if(now<EXAM_SCHEDULE.end){
-    setText('homeEyebrow','Другий етап триває');setText('homeTitle','Історія України та англійська');setText('homeLead','Другий етап уже розпочався. Увійди до кабінету, щоб завершити мультитест.');setText('homePhaseLabel','До завершення мультитесту');setText('homePhaseValue','О 14:20 тест завершиться автоматично');paintCountdown(EXAM_SCHEDULE.end);setQuick([['Увійти до кабінету','Час другого етапу вже спливає.'],['Виконати два предмети','Історія України та англійська мова.'],['Завершити до 14:20','Перевір відповіді перед завершенням.']]);
+    setText('homeEyebrow','Другий етап триває');setText('homeTitle','Історія України та четвертий предмет');setText('homeLead','Другий етап уже розпочався. Увійди до кабінету, щоб завершити мультитест.');setText('homePhaseLabel','До завершення мультитесту');setText('homePhaseValue','О 14:20 тест завершиться автоматично');paintCountdown(EXAM_SCHEDULE.end);setQuick([['Увійти до кабінету','Час другого етапу вже спливає.'],['Виконати два предмети','Історія України та англійська мова або біологія.'],['Завершити до 14:20','Перевір відповіді перед завершенням.']]);
   }else{
     setText('homeEyebrow','Завершення');setText('homeTitle','Завершуємо мультитест');setText('homeLead','Час вийшов. Зберігаємо відповіді та формуємо результат.');setText('homePhaseLabel','Будь ласка, зачекай');setText('homePhaseValue','Не закривай сторінку ще кілька секунд');paintCountdown(PUBLIC_END_SCREEN_AT);
   }
@@ -395,7 +396,7 @@ loginForm.addEventListener("submit",async e=>{
     saveExamSession();
     lobbyName.textContent=user.name||user.login||"Учасник";
     box.className="status ok show";box.textContent="Вхід успішний.";
-    setTimeout(()=>showView("lobby"),300);
+    setTimeout(()=>openSubjectChoice(),300);
   }catch(err){
     const message=beforePublicLogin?'Вхід відкриється 5 грудня о 09:00 за київським часом.':err.message;
     box.className="status err show";box.textContent=message;
@@ -403,9 +404,10 @@ loginForm.addEventListener("submit",async e=>{
   }
 });
 
-startTestBtn.addEventListener("click",()=>{
+startTestBtn.addEventListener("click",async()=>{
   if(!rulesAgree.checked){alert("Спочатку підтвердьте, що ознайомилися з правилами.");return}
   if(!app.user)return;
+  if(!await lockSubjectChoice())return;
   if(!isTestUser()){
     if(siteNow()<EXAM_SCHEDULE.start){alert('Тестування почнеться 5 грудня о 10:00 за київським часом.');return}
     if(siteNow()>=EXAM_SCHEDULE.end){alert('Тестування завершено.');return}
@@ -423,10 +425,11 @@ startTestBtn.addEventListener("click",()=>{
   startStageTimer();showView("exam");updateSubjects();renderQuestion();
 });
 
-function activeSubjects(){return (app.stage===1?["ukrainian","math"]:app.stage===3?["history","english"]:[]).filter(s=>QUESTION_BANK[s]?.length)}
+function activeSubjects(){return (app.stage===1?["ukrainian","math"]:app.stage===3?["history",app.user?.fourthSubject || "english"]:[]).filter(s=>QUESTION_BANK[s]?.length)}
 function updateSubjects(){
   const allowed=activeSubjects();
   document.querySelectorAll(".subject-tab").forEach(b=>{
+    b.hidden=["english","biology"].includes(b.dataset.subject)&&b.dataset.subject!==app.user?.fourthSubject;
     b.disabled=!allowed.includes(b.dataset.subject)||!(QUESTION_BANK[b.dataset.subject]?.length);
     b.classList.toggle("active",b.dataset.subject===app.subject);
   });
@@ -466,8 +469,9 @@ function startBreak(automatic=false){
   const update=()=>{app.breakSeconds=Math.max(0,Math.ceil((app.stage2StartsAt-siteNow())/1000));breakTimerText.textContent=fmtTime(app.breakSeconds);const timeOpen=isTestUser()||siteNow()>=EXAM_SCHEDULE.secondStart;secondStageAgree.disabled=!timeOpen;skipBreakBtn.disabled=!timeOpen||!secondStageAgree.checked;secondStageGate.textContent=timeOpen?"Поставте галочку, щоб відкрити другу сесію.":`Друга сесія відкриється о 12:20 — через ${fmtTime(app.breakSeconds)}.`};
   clearInterval(app.breakId);update();app.breakId=setInterval(update,1000);
 }
-function beginStage2(){
+async function beginStage2(){
   if(!app.user)return;
+  if(!await lockSubjectChoice())return;
   if(!isTestUser()&&siteNow()<EXAM_SCHEDULE.secondStart){alert("Друга сесія відкриється о 12:20 за київським часом.");return}
   if(!app.stage2RulesAccepted&&!secondStageAgree.checked){alert("Спочатку підтвердьте, що ознайомилися з правилами другої сесії.");return}
   app.stage2RulesAccepted=true;
@@ -478,13 +482,14 @@ function beginStage2(){
 secondStageAgree.addEventListener("change",()=>{const timeOpen=isTestUser()||siteNow()>=EXAM_SCHEDULE.secondStart;skipBreakBtn.disabled=!timeOpen||!secondStageAgree.checked});
 skipBreakBtn.addEventListener("click",beginStage2);
 startStage2TestBtn.addEventListener("click",()=>{if(!isTestUser())return;if(!rulesAgree.checked){alert("Спочатку підтвердьте, що ознайомилися з правилами.");return}app.stage2RulesAccepted=true;beginStage2()});
-function resetParticipantProgress(){
+async function resetParticipantProgress(){
   if(!isTestUser())return;
   if(pendingResults().length){alert("Дочекайтеся збереження попереднього результату.");return}
+  try{await api({action:"resetTestSubject",login:app.user.login,token:app.user.token});app.user.fourthSubject=null;app.user.startedAt=null}catch(error){alert(error.message);return}
   clearInterval(app.timerId);clearInterval(app.breakId);
   app.stage=0;app.subject="ukrainian";app.questionIndex=0;app.secondsLeft=7200;app.breakSeconds=1200;app.stage2RulesAccepted=false;app.answers={};app.answerTimes={};app.visited={};app.flagged={};app.attemptStartedAt=0;app.warned={};localStorage.removeItem(STORAGE.submissionId);
   localStorage.removeItem(STORAGE.answers);localStorage.removeItem(STORAGE.answerTimes);localStorage.removeItem(STORAGE.session);localStorage.removeItem(STORAGE.visited);localStorage.removeItem(STORAGE.flagged);syncExamMode();
-  breakModal.classList.remove("show");resultModal.classList.remove("show");rulesAgree.checked=false;lobbyName.textContent=app.user?.name||app.user?.login||"Учасник";showView("lobby");
+  breakModal.classList.remove("show");resultModal.classList.remove("show");rulesAgree.checked=false;lobbyName.textContent=app.user?.name||app.user?.login||"Учасник";openSubjectChoice();
 }
 resetProgressBtn.addEventListener("click",resetParticipantProgress);
 function keyFor(s,i){return `${s}:${i}`}
@@ -502,13 +507,14 @@ function hasSaved(v){
   if(Array.isArray(v))return v.length>0&&v.some(x=>x!==null&&x!==""&&x!==undefined);
   return v!==undefined&&v!==null&&v!==""
 }
-function typeName(t){return {single:"Вибір однієї відповіді",match:"Установлення відповідності",number:"Коротка числова відповідь",sequence:"Хронологічна послідовність",multi:"Три правильні відповіді"}[t]||"Завдання"}
+function typeName(t){return {single:"Вибір однієї відповіді",match:"Установлення відповідності",number:"Коротка числова відповідь",sequence:"Хронологічна послідовність",group:"Вибір відповіді в кожній групі",multi:"Три правильні відповіді"}[t]||"Завдання"}
 function optionBody(option){return option.html||option.text||option.id}
 function answerControls(q,saved){
   if(q.type==="single"){
     const imageMode=q.optionLayout!=="inline"&&q.options.some(o=>o.html&&(o.html.includes("<img")||o.html.includes("<svg")));
     return `<div class="answers ${imageMode?"image-options":""}">${q.options.map(o=>`<label class="answer"><input type="radio" name="ans" value="${esc(o.id)}" ${saved===o.id?"checked":""}><span class="option-id">${esc(o.id)}</span><span class="option-body">${optionBody(o)}</span></label>`).join("")}</div>`;
   }
+  if(q.type==="group")return q.groups.map((g,i)=>`<fieldset class="group-answer"><legend>${esc(g.label)}</legend>${g.options.map((o,j)=>`<label><input type="radio" name="group${i}" value="${j+1}" ${saved?.[i]===String(j+1)?"checked":""}> <b>${j+1}.</b> ${esc(o)}</label>`).join("")}</fieldset>`).join("");
   if(q.type==="number")return `<div class="field numeric"><label>Ваша відповідь</label><input id="numericAnswer" value="${esc(saved??"")}" inputmode="decimal" placeholder="Введіть число"></div>`;
   if(q.type==="match"){
     const values=Array.isArray(saved)?saved:Array(q.rows.length).fill("");
@@ -547,6 +553,7 @@ function renderQuestion(){
 function readAnswer(){
   const q=QUESTION_BANK[app.subject][app.questionIndex];
   if(q.type==="single"){const x=document.querySelector('input[name="ans"]:checked');return x?x.value:null}
+  if(q.type==="group")return q.groups.map((_,i)=>document.querySelector(`input[name="group${i}"]:checked`)?.value||null);
   if(q.type==="number")return numericAnswer.value.trim().replace(".",",");
   if(q.type==="match"){const a=[];document.querySelectorAll(".matchSel").forEach(x=>a[Number(x.dataset.i)]=x.value||null);return a}
   if(q.type==="sequence"){const a=[];document.querySelectorAll(".orderSel").forEach(x=>a[Number(x.dataset.i)]=x.value||null);return a}
@@ -729,6 +736,8 @@ window.addEventListener("beforeunload",e=>{if(activeExamStage()){e.preventDefaul
 window.addEventListener("popstate",()=>{if(activeExamStage()){history.pushState({examGuard:true},"",location.href);alert("Під час активного тестування вихід заблоковано. Спочатку завершіть етап.")}});
 function restorePersistedSession(){
   if(!persistedSession?.user||![1,2,3].includes(app.stage))return;
+  if(!app.user.fourthSubject){openSubjectChoice();return}
+  paintFourthSubject();
   reopenEmergencyStage1IfNeeded();
   if(app.stage===3&&!app.stage2RulesAccepted){app.stage=2;app.stage2StartsAt=EXAM_SCHEDULE.secondStart}
   lobbyName.textContent=app.user.name||app.user.login||"Учасник";
@@ -758,3 +767,39 @@ else if(pendingResults().length){flushPendingResults(false)}
     }catch(e){}
   }
 })();
+
+
+function paintFourthSubject(){
+  document.querySelectorAll('[data-fourth-label]').forEach(el=>el.textContent=LABELS[app.user?.fourthSubject]||"Не обрано");
+  changeSubjectBtn.hidden=Boolean(app.user?.startedAt)||activeExamStage();
+}
+function paintSubjectSelection(){
+  const value=document.querySelector('input[name="fourthSubject"]:checked')?.value;
+  continueSubjectBtn.disabled=!value;
+  const label=value?LABELS[value]:"Оберіть четвертий предмет";
+  fourthRow.classList.toggle("chosen",Boolean(value));fourthTick.hidden=!value;
+  document.getElementById('summaryFourth').textContent=label;
+  document.getElementById('summaryStage2').textContent=(value?LABELS[value].toLowerCase():"обраний предмет");
+}
+async function openSubjectChoice(){
+  showView("subjectChoice");
+  try{const state=await api({action:"getFourthSubject",login:app.user.login,token:app.user.token});Object.assign(app.user,{fourthSubject:state.fourthSubject||null,startedAt:state.startedAt||null});saveExamSession()}catch(error){document.getElementById('choiceStatus').textContent=error.message}
+  document.querySelectorAll('input[name="fourthSubject"]').forEach(el=>{el.checked=el.value===app.user?.fourthSubject;el.disabled=Boolean(app.user?.startedAt)});
+  paintSubjectSelection();
+}
+async function lockSubjectChoice(){
+  if(!["biology","english"].includes(app.user?.fourthSubject)){openSubjectChoice();return false}
+  try{const state=await api({action:"lockFourthSubject",login:app.user.login,token:app.user.token,fourth_subject:app.user.fourthSubject});Object.assign(app.user,{fourthSubject:state.fourthSubject,startedAt:state.startedAt});saveExamSession();paintFourthSubject();return true}catch(error){alert(error.message);return false}
+}
+document.querySelectorAll('input[name="fourthSubject"]').forEach(el=>el.addEventListener('change',paintSubjectSelection));
+subjectForm.addEventListener('submit',async event=>{
+  event.preventDefault();const value=document.querySelector('input[name="fourthSubject"]:checked')?.value;if(!value)return;
+  continueSubjectBtn.disabled=true;
+  try{
+    const state=await api({action:activeExamStage()?"lockFourthSubject":"setFourthSubject",login:app.user.login,token:app.user.token,fourth_subject:value});
+    Object.assign(app.user,{fourthSubject:state.fourthSubject,startedAt:state.startedAt||null});saveExamSession();paintFourthSubject();rulesAgree.checked=false;
+    if(activeExamStage()){syncExamMode();showView("exam");updateSubjects();if(app.stage===2)startBreak();else{renderQuestion();startStageTimer()}}
+    else showView("lobby");
+  }catch(error){document.getElementById('choiceStatus').textContent=error.message}finally{paintSubjectSelection()}
+});
+changeSubjectBtn.addEventListener('click',openSubjectChoice);
