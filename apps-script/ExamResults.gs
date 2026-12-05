@@ -126,7 +126,17 @@ function pnmtSaveResult_(payload) {
     const concurrentConfirmation=cache.get(cacheKey);
     if(concurrentConfirmation)return {graded:{results:JSON.parse(concurrentConfirmation)},duplicate:true,confirmed:true};
     const sheet = ensureSheet_(spreadsheet,"Answers",PNMT_ANSWER_HEADERS);
-    const previousRow = findRowByValue_(sheet,"AttemptID",attempt);
+    let previousRow = findRowByValue_(sheet,"AttemptID",attempt),storedAttempt=attempt;
+    if (!previousRow && !user.testAccess && sheet.getLastRow() > 1) {
+      // A browser retry can have a new submission ID. Confirm the immutable
+      // committed attempt for this participant and version instead of failing.
+      const existing = sheet.getRange(2,headerIndex_(sheet,"AttemptID"),sheet.getLastRow()-1,1).createTextFinder(attemptPrefix).matchEntireCell(false).findNext();
+      if (existing) {
+        previousRow=existing.getRow();
+        storedAttempt=String(sheet.getRange(previousRow,headerIndex_(sheet,"AttemptID")).getValues()[0][0]);
+        if(!storedAttempt.startsWith(attemptPrefix))throw new Error("Збережена спроба потребує перевірки адміністратора.");
+      }
+    }
     let graded,duplicate = Boolean(previousRow);
     if (duplicate) {
       // Read the already committed attempt; retry payloads cannot change its scores.
@@ -137,17 +147,13 @@ function pnmtSaveResult_(payload) {
       const results = {};
       saved.forEach(function(values){
         const row={};existingHeaders.forEach(function(h,i){row[h]=values[i];});
-        if (row.AttemptID !== attempt || row.RegistrationID !== user.registration_id || !PNMT_SUBJECTS[row.Subject]) throw new Error("Збережена спроба потребує перевірки адміністратора.");
+        if (row.AttemptID !== storedAttempt || row.RegistrationID !== user.registration_id || !PNMT_SUBJECTS[row.Subject]) throw new Error("Збережена спроба потребує перевірки адміністратора.");
         const r=results[row.Subject] || (results[row.Subject]={points:0,max:0,answered:0,total:0});
         r.points+=Number(row.Points);r.max+=Number(row.MaxPoints);r.total++;
         if (row.Answer !== "" && row.Answer !== "null") r.answered++;
       });
       graded={results:results};
     } else {
-      if (!user.testAccess && sheet.getLastRow() > 1) {
-        const existing = sheet.getRange(2,headerIndex_(sheet,"AttemptID"),sheet.getLastRow()-1,1).createTextFinder(attemptPrefix).matchEntireCell(false).findNext();
-        if (existing) throw new Error("Результат цього варіанта вже збережено.");
-      }
       graded = pnmtGrade_(payload.answers,subjects);
       const now = new Date(),answerHeaders = sheetHeaders_(sheet);
       const rows = graded.rows.map(function(q) {

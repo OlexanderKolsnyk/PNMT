@@ -75,3 +75,13 @@ call('resetTestSubject');assert(!call('getFourthSubject').fourthSubject);
 const regularToken=ctx.pnmtIssueSession_({...record,Status:'Дані доступу видано'});
 assert.throws(()=>ctx.pnmtChoice_({action:'resetTestSubject',token:regularToken,login:record.Login}),/тестовому/);
 console.log('PASS: required choice, changes before start, server lock, cross-device state, biology grading/persistence/retry, alternate keys, repeated group digits, test-only reset');
+
+// A changed browser submission ID must confirm the original regular attempt.
+const savedBefore=JSON.stringify(answers.data);
+const regularRetry={...payload,token:regularToken,client_submission_id:'different-browser-submission',answers:{}};
+const confirmedExisting=ctx.pnmtSaveResult_(regularRetry);
+assert.equal(confirmedExisting.ok,true);assert.equal(confirmedExisting.duplicate,true);
+assert.equal(JSON.stringify(answers.data),savedBefore,'Never replace saved answers on a retry');
+assert.deepEqual(reg.data[1].slice(6,10),[45,32,54,32]);
+assert.equal(ctx.pnmtSaveResult_(regularRetry).duplicate,true);
+console.log('PASS: changed submission ID confirms saved regular attempt and preserves all answers and scores');
