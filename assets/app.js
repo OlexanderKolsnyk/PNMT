@@ -242,7 +242,13 @@ function applyPublicPhase(now=siteNow()){
   const ended=publicEndReached(now);
   document.body.classList.toggle('test-ended',ended);
   document.querySelectorAll('.post-event-only').forEach(element=>{element.hidden=!ended});
-  if(!ended)return false;
+  if(!ended){
+    if(now>=PUBLIC_END_SCREEN_AT){
+      document.querySelectorAll('.post-event-only').forEach(element=>{element.hidden=false});
+      if(app.view==='home')showView('ended');
+    }
+    return false;
+  }
   warningToast.classList.remove("show");
   if(activeExamStage()&&!publicEndTransitionRunning){
     publicEndTransitionRunning=true;
@@ -294,7 +300,7 @@ function updateScheduledExperience(now=siteNow()){
   paintNextExam(now);
   const registerButtons=document.querySelectorAll('[data-nav="register"]');
   const homeRegister=document.getElementById('homeRegisterBtn'),homeLogin=document.getElementById('homeLoginBtn');
-  document.body.classList.toggle('registration-closed',now>(publicEndReached(now)?NEXT_REGISTRATION_DEADLINE:REGISTRATION_DEADLINE));
+  document.body.classList.toggle('registration-closed',now>(now>=PUBLIC_END_SCREEN_AT?NEXT_REGISTRATION_DEADLINE:REGISTRATION_DEADLINE));
   registerButtons.forEach(button=>{button.hidden=false});
   document.querySelectorAll('.exam-day-only').forEach(button=>{button.hidden=now<=REGISTRATION_DEADLINE||now>=PUBLIC_END_SCREEN_AT});
   if(homeLogin){homeLogin.hidden=now<EXAM_DAY_START||now>=PUBLIC_END_SCREEN_AT;homeLogin.classList.toggle('primary',now>=EXAM_DAY_START);homeLogin.classList.toggle('ghost',now<EXAM_DAY_START)}
@@ -318,7 +324,7 @@ function updateScheduledExperience(now=siteNow()){
   if(registrationLead)registrationLead.textContent=now>REGISTRATION_DEADLINE
     ? (now>=PUBLIC_END_SCREEN_AT?'Залиште контакти, щоб дізнатися про наступний пробний НМТ. Дату повідомимо окремо. Заявка не надає доступу до завершеного тестування 5 грудня.':'Основна реєстрація завершена. Ви все одно можете залишити контакти: заявку збережемо як запізнілу, але доступ до цього тестування не надаватиметься.')
     : 'Заявки приймаємо до 4 грудня 2026, 23:59 за київським часом.';
-  if(publicEndReached(now)){
+  if(now>=PUBLIC_END_SCREEN_AT){
     if(homeRegister)homeRegister.textContent='Зареєструватися на 9 січня';
     if(registrationLead)registrationLead.textContent=now<=NEXT_REGISTRATION_DEADLINE
       ? 'Реєструємо на пробний НМТ 9 січня 2027. Заповни форму до 8 січня, 23:59 за київським часом.'
