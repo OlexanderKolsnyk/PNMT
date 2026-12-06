@@ -14,8 +14,8 @@ const EVENT_HEADERS = [
 const SETTINGS_HEADERS = ["Key","Value"];
 const DEFAULT_SETTINGS = {
   RegistrationOpen:"true",
-  RegistrationDeadline:"2026-12-04T23:59:00+02:00",
-  ExamDate:"2026-12-05",
+  RegistrationDeadline:"2027-01-08T23:59:00+02:00",
+  ExamDate:"2027-01-09",
   ExamStart:"10:00",
   ExamEnd:"14:20",
   SupportTelegram:"",

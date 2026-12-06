@@ -83,6 +83,12 @@ const EXAM_SCHEDULE={login:Date.parse('2026-12-05T09:00:00+02:00'),start:Date.pa
 const REGISTRATION_DEADLINE=Date.parse('2026-12-04T23:59:00+02:00');
 const EXAM_DAY_START=Date.parse('2026-12-05T00:00:00+02:00');
 const PUBLIC_END_SCREEN_AT=EXAM_SCHEDULE.end;
+const NEXT_EXAM_START=Date.parse('2027-01-09T10:00:00+02:00');
+const NEXT_REGISTRATION_DEADLINE=Date.parse('2027-01-08T23:59:00+02:00');
+function paintNextExam(now=siteNow()){
+  const parts=countdownParts(NEXT_EXAM_START,now);
+  for(const [key,value] of Object.entries(parts))setText('next'+key[0].toUpperCase()+key.slice(1),String(value).padStart(2,'0'));
+}
 function isTestUser(){return app.user?.testAccess===true}
 const EMERGENCY_STAGE1_REOPEN_LOGINS=new Set(["pnmt-bef41caf78"]);
 function reopenEmergencyStage1IfNeeded(){
@@ -282,12 +288,13 @@ function updateLoginAvailability(now=siteNow()){
     loginCountdown.textContent=`До початку тесту: ${compactCountdown(EXAM_SCHEDULE.start)} · Увійти можна буде через ${compactCountdown(EXAM_SCHEDULE.login)}.`;
   }else if(now<EXAM_SCHEDULE.start){sessionStatus.innerHTML='<strong>Вхід уже відкрито</strong><span>Увійди, прочитай правила та очікуй початку тесту о 10:00.</span>'}
   else if(now<EXAM_SCHEDULE.end){sessionStatus.innerHTML='<strong>Тестування вже триває</strong><span>Увійди за персональними даними, щоб перейти до доступної сесії.</span>'}
-  else{sessionStatus.innerHTML='<strong>Тестування завершено</strong><span>Вхід після завершення доступний лише для спеціального тестового акаунта.</span>'}
+  else{sessionStatus.innerHTML='<strong>НМТ 5 грудня завершено</strong><span>Реєстрацію на 9 січня 2027 вже відкрито. Інформацію про доступ до нового тесту повідомимо в Telegram-боті.</span>'}
 }
 function updateScheduledExperience(now=siteNow()){
+  paintNextExam(now);
   const registerButtons=document.querySelectorAll('[data-nav="register"]');
   const homeRegister=document.getElementById('homeRegisterBtn'),homeLogin=document.getElementById('homeLoginBtn');
-  document.body.classList.toggle('registration-closed',now>REGISTRATION_DEADLINE);
+  document.body.classList.toggle('registration-closed',now>(publicEndReached(now)?NEXT_REGISTRATION_DEADLINE:REGISTRATION_DEADLINE));
   registerButtons.forEach(button=>{button.hidden=false});
   document.querySelectorAll('.exam-day-only').forEach(button=>{button.hidden=now<=REGISTRATION_DEADLINE||now>=PUBLIC_END_SCREEN_AT});
   if(homeLogin){homeLogin.hidden=now<EXAM_DAY_START||now>=PUBLIC_END_SCREEN_AT;homeLogin.classList.toggle('primary',now>=EXAM_DAY_START);homeLogin.classList.toggle('ghost',now<EXAM_DAY_START)}
@@ -311,6 +318,12 @@ function updateScheduledExperience(now=siteNow()){
   if(registrationLead)registrationLead.textContent=now>REGISTRATION_DEADLINE
     ? (now>=PUBLIC_END_SCREEN_AT?'Залиште контакти, щоб дізнатися про наступний пробний НМТ. Дату повідомимо окремо. Заявка не надає доступу до завершеного тестування 5 грудня.':'Основна реєстрація завершена. Ви все одно можете залишити контакти: заявку збережемо як запізнілу, але доступ до цього тестування не надаватиметься.')
     : 'Заявки приймаємо до 4 грудня 2026, 23:59 за київським часом.';
+  if(publicEndReached(now)){
+    if(homeRegister)homeRegister.textContent='Зареєструватися на 9 січня';
+    if(registrationLead)registrationLead.textContent=now<=NEXT_REGISTRATION_DEADLINE
+      ? 'Реєструємо на пробний НМТ 9 січня 2027. Заповни форму до 8 січня, 23:59 за київським часом.'
+      : 'Основний термін реєстрації на 9 січня завершено. Можна залишити контакти для зв’язку з організаторами.';
+  }
   updateLoginAvailability(now);updateLobbyAvailability(now);applyPublicPhase(now);
   if(!publicEndReached(now)&&pendingResults().length&&!resultFlushPromise&&siteNow()-lastResultFlushAt>=RESULT_RETRY_DELAY)flushPendingResults(resultModal.classList.contains("show"));
 }
@@ -350,8 +363,8 @@ document.getElementById("registrationForm").addEventListener("submit",async e=>{
       if(res.registration_id){localStorage.setItem(STORAGE.registrationId,res.registration_id);logEvent("registration_success","registration","form")}
       box.className="status ok show";
       box.innerHTML=res.late
-        ? '<b>Ваші дані збережено.</b><br>Основний дедлайн уже минув, тому заявку позначено як запізнілу. Доступ до цього тестування не надається, але команда Kolisnyk Academy зможе зв’язатися з вами.'
-        : `<b>Реєстрацію отримано.</b><br>Логін і пароль можна отримати в Telegram-боті.<br><a class="btn primary" style="margin-top:12px" href="https://t.me/${encodeURIComponent(CONFIG.TELEGRAM_BOT_USERNAME)}" target="_blank" rel="noopener">Отримати пароль у Telegram-боті</a>`;e.target.reset();
+        ? '<b>Ваші дані збережено.</b><br>Термін основної реєстрації минув. Команда Kolisnyk Academy зможе зв’язатися з вами щодо участі.'
+        : `<b>Реєстрацію на НМТ 9 січня 2027 отримано.</b><br>Логін і пароль можна отримати в Telegram-боті.<br><a class="btn primary" style="margin-top:12px" href="https://t.me/${encodeURIComponent(CONFIG.TELEGRAM_BOT_USERNAME)}" target="_blank" rel="noopener">Отримати пароль у Telegram-боті</a>`;e.target.reset();
     }else{
       const list=getLocalParticipants();
       if(list.some(x=>x.email.toLowerCase()===p.email.toLowerCase()||x.telegram.toLowerCase()===p.telegram.toLowerCase())){

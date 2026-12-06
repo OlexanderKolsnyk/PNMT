@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Пробний мультитест — Kolisnyk Academy</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
-<meta name="description" content="Пробний НМТ у форматі, наближеному до реального тестувальника: реєстрація, персональний доступ, 2 етапи, 20-хвилинна перерва та 4 предмети.">
-<link rel="stylesheet" href="assets/styles.css?elective=1&v=20261205">
+<meta name="description" content="Реєстрацію на пробний НМТ 9 січня 2027 відкрито. Попередній тест 5 грудня завершено. НМТ у форматі, наближеному до реального тестувальника: реєстрація, персональний доступ, 2 етапи, 20-хвилинна перерва та 4 предмети.">
+<link rel="stylesheet" href="assets/styles.css?elective=1&v=20261206">
 </head>
 <body>
 
 <header class="top"><div class="topin">
 <button class="brand" id="brandHome"><span class="logo">PM</span><span><strong>Пробний мультитест</strong><small>Розроблено Kolisnyk Academy</small></span></button>
-<nav class="desktop-nav" aria-label="Основна навігація"><button data-nav="ended" class="post-event-only" hidden>Підсумки тесту</button><button data-nav="home" class="active">Головна</button><button data-nav="register">Реєстрація</button><button data-nav="tutors">Підготовка</button><button data-nav="login">Вхід</button><a class="telegram-bot-nav" href="https://t.me/Kolisnyk_academy_bot" target="_blank" rel="noopener">Telegram-бот</a></nav>
+<nav class="desktop-nav" aria-label="Основна навігація"><button data-nav="ended" class="post-event-only" hidden>Пробний НМТ</button><button data-nav="home" class="active">Головна</button><button data-nav="register">Реєстрація</button><button data-nav="tutors">Підготовка</button><button data-nav="login">Вхід</button><a class="telegram-bot-nav" href="https://t.me/Kolisnyk_academy_bot" target="_blank" rel="noopener">Telegram-бот</a></nav>
 </div></header>
 
 <nav class="mobile-nav" aria-label="Мобільна навігація">
-<button data-nav="ended" class="post-event-only" hidden>Підсумки тесту</button>
+<button data-nav="ended" class="post-event-only" hidden>Пробний НМТ</button>
 <button data-nav="home" class="active">Головна</button>
 <button data-nav="register">Реєстрація</button>
 <button data-nav="login" class="mobile-login"><svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h10"/></svg><span>Вхід</span></button>
@@ -70,15 +70,24 @@
 
 <section id="ended" class="section post-event-section" aria-labelledby="endedTitle" aria-hidden="true">
 <div class="post-event-hero card">
-  <div class="post-event-status"><span aria-hidden="true">✓</span> Тестування завершено</div>
-  <div class="eyebrow">Пробний мультитест · 5 грудня 2026</div>
-  <h1 id="endedTitle">Дякуємо, що прийшли!</h1>
-  <p class="lead">Пробний НМТ завершився о 14:20. Дякуємо, що перевірили свої знання разом із Kolisnyk Academy.</p>
-  <div class="post-event-note"><b>Якщо ви не встигли пройти або завершити тест — не засмучуйтеся.</b> Про дату наступного пробного НМТ повідомимо окремо.</div>
+  <div class="post-event-status"><span aria-hidden="true">✓</span> Реєстрацію відкрито</div>
+  <div class="eyebrow">Наступний пробний мультитест · Kolisnyk Academy</div>
+  <h1 id="endedTitle">Новий пробний НМТ — 9 січня</h1>
+  <p class="lead">9 січня 2027 року зустрічаємося на наступному пробному НМТ. Реєструйся вже зараз, перевір свої знання та зроби ще один крок до впевненого результату.</p>
+  <div class="datebox"><span>До нового пробного НМТ</span><b>9 січня 2027 · 10:00 за Києвом</b>
+    <div class="countdown" aria-label="Відлік до наступного пробного НМТ">
+      <div class="count"><strong id="nextDays">00</strong><span>днів</span></div>
+      <div class="count"><strong id="nextHours">00</strong><span>годин</span></div>
+      <div class="count"><strong id="nextMinutes">00</strong><span>хвилин</span></div>
+      <div class="count"><strong id="nextSeconds">00</strong><span>секунд</span></div>
+    </div>
+  </div>
   <div class="actions post-event-actions">
-    <button class="btn primary" data-nav="register">Дізнатися про наступний тест</button>
+    <button class="btn primary" data-nav="register">Зареєструватися на 9 січня</button>
+    <a class="btn telegram-bot-btn" href="https://t.me/Kolisnyk_academy_bot" target="_blank" rel="noopener">Перейти в Telegram-бот</a>
     <button class="btn ghost" data-nav="tutors">Підготовка в Kolisnyk Academy</button>
   </div>
+  <div class="post-event-note"><b>Пробний НМТ 5 грудня 2026 вже відбувся.</b> Дякуємо всім учасникам! Результати попереднього тестування можна переглянути в Telegram-боті. Тепер відкрито реєстрацію на нову подію — 9 січня.</div>
 </div>
 
 <div id="endedDeliveryState" class="status" role="status" aria-live="polite" hidden></div>
@@ -87,19 +96,19 @@
 <div class="post-event-grid">
   <article class="card post-event-card">
     <span class="post-event-icon" aria-hidden="true">01</span>
-    <h2>Що буде з результатом?</h2>
-    <p>Сайт передає збережені відповіді організаторам. Якщо надсилання перервалося, залиште сторінку відкритою: сайт повторить його автоматично або після натискання кнопки повторного надсилання.</p>
+    <h2>Де результати за 5 грудня?</h2>
+    <p>Результати завершеного тестування доступні в Telegram-боті — натисни «Оновити результати». Сайт передає збережені відповіді організаторам. Якщо надсилання перервалося, залиште сторінку відкритою: сайт повторить його автоматично або після натискання кнопки повторного надсилання.</p>
   </article>
   <article class="card post-event-card">
     <span class="post-event-icon" aria-hidden="true">02</span>
     <h2>Як потрапити на наступний тест?</h2>
-    <p>Дату наступного пробного НМТ повідомимо окремо. Залиште контакти, щоб отримати повідомлення про реєстрацію та умови участі.</p>
+    <p>Наступний пробний НМТ відбудеться 9 січня 2027 року о 10:00. Заповни форму реєстрації та перейди в Telegram-бот, щоб отримати дані для входу й важливі повідомлення.</p>
   </article>
   <article class="card post-event-card">
     <span class="post-event-icon" aria-hidden="true">03</span>
     <h2>Потрібна допомога?</h2>
     <p>Якщо результат не надіслався, виникла технічна помилка чи залишилося організаційне питання — зверніться до підтримки.</p>
-    <a class="text-link" href="https://t.me/kolisnyk_academy" target="_blank" rel="noopener">Написати в Telegram →</a>
+    <a class="text-link" href="https://t.me/kolisnyk_academy" target="_blank" rel="noopener">Написати в Telegram</a>
   </article>
 </div>
 
@@ -112,7 +121,7 @@
 <section id="register" class="section">
 <div class="grid2">
 <div class="card">
-<div class="eyebrow">Реєстрація</div><h2>Запис на пробний мультитест</h2><p id="registrationLead" class="lead" style="font-size:16px">Заявки приймаємо до 4 грудня 2026, 23:59 за київським часом.</p>
+<div class="eyebrow">Реєстрація</div><h2>Реєстрація на НМТ 9 січня</h2><p id="registrationLead" class="lead" style="font-size:16px">Реєструємо на пробний НМТ 9 січня 2027. Заповни форму до 8 січня, 23:59 за київським часом.</p>
 <form id="registrationForm">
 <div class="formgrid">
 <div class="field full"><label for="regName">Ім'я та прізвище</label><input id="regName" autocomplete="name" required placeholder="Наприклад, Анна Шевченко"></div>
@@ -139,7 +148,7 @@
 
 <section id="login" class="section">
 <div class="card login">
-<div class="eyebrow">5 грудня 2026</div><h2>Вхід для учасників</h2><p class="lead" style="font-size:16px">Вхід для учасників буде доступний з 09:00 5 грудня. Увійди завчасно — тест починається о 10:00.</p>
+<div class="eyebrow">Наступний НМТ · 9 січня 2027</div><h2>Вхід для учасників</h2><p class="lead" style="font-size:16px">Тестування 5 грудня завершено. Реєстрацію на 9 січня вже відкрито; інформацію про доступ до нового тесту повідомимо в Telegram-боті.</p>
 <div id="sessionStatus" class="sessionbox" aria-live="polite"><strong>Вхід для зареєстрованих учасників</strong><span>Використай персональні логін і пароль, отримані в Telegram-боті після реєстрації.</span></div>
   <div id="loginCountdown" class="phase-countdown" hidden aria-live="polite"></div>
   <form id="loginForm" style="margin-top:18px">
@@ -360,7 +369,7 @@
 
 </main>
 
-<footer class="footer"><span>© 2026 Пробний мультитест · Kolisnyk Academy</span><span>5 грудня 2026</span><button id="versionKnock" class="version-knock" aria-label=""></button></footer>
+<footer class="footer"><span>© 2026 Пробний мультитест · Kolisnyk Academy</span><span>Наступний НМТ · 9 січня 2027</span><button id="versionKnock" class="version-knock" aria-label=""></button></footer>
 
 <div id="finishModal" class="modal">
   <div class="modal-card">
@@ -427,8 +436,8 @@
 
 <div id="warningToast" class="warning-toast" role="status" aria-live="assertive"></div>
 <button class="prep-float" type="button" data-nav="tutors" aria-label="Перейти до підготовки до НМТ з Kolisnyk Academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 12 3l8 2.5-8 2.6-8-2.6Zm3 2v5.2c0 1.7 2.2 3.3 5 3.3s5-1.6 5-3.3V7.5M20 6v6"/></svg><span>Підготовка до НМТ з нами</span></button>
-<script src="assets/exams/2026-12-05/questions.js?elective=1&v=20261205"></script>
-<script src="assets/app.js?elective=1&v=20261205"></script>
+<script src="assets/exams/2026-12-05/questions.js?elective=1&v=20261206"></script>
+<script src="assets/app.js?elective=1&v=20261206"></script>
 
 </body>
 </html>
